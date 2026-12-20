@@ -1,7 +1,7 @@
 /*
     Prerequisites for the SSIS packages in this repo.
 
-    The packages load into the InsuranceDW database built by the
+    The packages load into the InsuranceDataWarehouse database built by the
     companion project:
       https://github.com/adithychowdary02-droid/sql-server-insurance-data-warehouse
 
@@ -17,7 +17,7 @@
 
     Quick check that everything the packages need exists:
 */
-USE InsuranceDW;
+USE InsuranceDataWarehouse;
 GO
 
 SELECT

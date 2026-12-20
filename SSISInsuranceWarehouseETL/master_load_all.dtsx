@@ -4,7 +4,7 @@
   <DTS:ConnectionManagers>
     <DTS:ConnectionManager DTS:refId="Package.ConnectionManagers[WarehouseDB]" DTS:CreationName="OLEDB" DTS:DTSID="{FB864C1D-7384-4AD4-ACB8-5B12214C2D0B}" DTS:ObjectName="WarehouseDB">
       <DTS:ObjectData>
-        <DTS:ConnectionManager DTS:ConnectionString="Data Source=localhost;Initial Catalog=InsuranceDW;Provider=MSOLEDBSQL;Integrated Security=SSPI;Auto Translate=False;" />
+        <DTS:ConnectionManager DTS:ConnectionString="Data Source=localhost;Initial Catalog=InsuranceDataWarehouse;Provider=MSOLEDBSQL;Integrated Security=SSPI;Auto Translate=False;" />
       </DTS:ObjectData>
     </DTS:ConnectionManager>
   </DTS:ConnectionManagers>

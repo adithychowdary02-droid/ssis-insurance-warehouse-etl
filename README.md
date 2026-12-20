@@ -44,7 +44,7 @@ Design choices, and why:
 
 - Visual Studio with SQL Server Integration Services Projects
   (SSDT / SSIS extension)
-- SQL Server with the `InsuranceDW` database from the companion
+- SQL Server with the `InsuranceDataWarehouse` database from the companion
   warehouse repo (run its scripts `00` to `09` first; they create the
   Bronze/Silver/Gold schemas and the `silver.usp_LoadSilver` /
   `gold.usp_LoadGold` procedures this project calls)
@@ -56,7 +56,7 @@ Design choices, and why:
 1. Open `SSISInsuranceWarehouseETL.sln` in Visual Studio.
 2. In `load_bronze.dtsx`, check the four flat-file connection managers
    point at your CSV folder, and `WarehouseDB` points at your SQL
-   Server instance and `InsuranceDW`. Adjust `Project.params` if your
+   Server instance and `InsuranceDataWarehouse`. Adjust `Project.params` if your
    server or folder differs. The first time you open the packages,
    SSDT may refresh component metadata against your database — accept
    the refresh and save.

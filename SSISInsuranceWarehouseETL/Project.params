@@ -4,7 +4,7 @@
     <SSIS:Properties>
       <SSIS:Property SSIS:Name="ID">{EF60537D-68B6-4BD4-B5AA-D5521D915CE6}</SSIS:Property>
       <SSIS:Property SSIS:Name="CreationName"></SSIS:Property>
-      <SSIS:Property SSIS:Name="Description">SQL Server instance hosting InsuranceDW</SSIS:Property>
+      <SSIS:Property SSIS:Name="Description">SQL Server instance hosting InsuranceDataWarehouse</SSIS:Property>
       <SSIS:Property SSIS:Name="IncludeInDebugDump">0</SSIS:Property>
       <SSIS:Property SSIS:Name="Required">0</SSIS:Property>
       <SSIS:Property SSIS:Name="Sensitive">0</SSIS:Property>
@@ -20,7 +20,7 @@
       <SSIS:Property SSIS:Name="IncludeInDebugDump">0</SSIS:Property>
       <SSIS:Property SSIS:Name="Required">0</SSIS:Property>
       <SSIS:Property SSIS:Name="Sensitive">0</SSIS:Property>
-      <SSIS:Property SSIS:Name="Value">InsuranceDW</SSIS:Property>
+      <SSIS:Property SSIS:Name="Value">InsuranceDataWarehouse</SSIS:Property>
       <SSIS:Property SSIS:Name="DataType">18</SSIS:Property>
     </SSIS:Properties>
   </SSIS:Parameter>
