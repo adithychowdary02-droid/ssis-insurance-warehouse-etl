@@ -1,0 +1,27 @@
+customer_id,first_name,last_name,email,gender,birth_date,city,state_code,segment
+CUST-0001,First1,Last1,Customer1@Example.COM,MALE,1961-02-02,Cleveland,OH,Commercial
+CUST-0002,First2,Last2,Customer2@Example.COM,Female,1962-03-03,CINCINNATI,oh,SMALL BUSINESS
+CUST-0003,First3,Last3,Customer3@Example.COM,f,1963-04-04,Dayton,OH,retail
+CUST-0004,First4,Last4,Customer4@Example.COM,MALE,1964-05-05,Toledo,mi,Commercial
+CUST-0005,First5,Last5,Customer5@Example.COM,Female,1965-06-06,columbus,oh,SMALL BUSINESS
+CUST-0006,First6,Last6,Customer6@Example.COM,f,1966-07-07,Cleveland,OH,retail
+CUST-0007,First7,Last7,Customer7@Example.COM,MALE,1967-08-08,CINCINNATI,oh,Commercial
+CUST-0008,First8,Last8,Customer8@Example.COM,Female,1968-09-09,Dayton,OH,SMALL BUSINESS
+CUST-0009,First9,Last9,,f,1969-10-10,Toledo,mi,retail
+CUST-0010,First10,Last10,Customer10@Example.COM,MALE,1970-11-11,columbus,oh,Commercial
+CUST-0011,First11,Last11,Customer11@Example.COM,Female,1971-12-12,Cleveland,OH,SMALL BUSINESS
+CUST-0012,First12,Last12,Customer12@Example.COM,f,1972-01-13,CINCINNATI,oh,retail
+CUST-0013,First13,Last13,Customer13@Example.COM,MALE,1973-02-14,Dayton,OH,Commercial
+CUST-0014,First14,Last14,Customer14@Example.COM,Female,1974-03-15,Toledo,mi,SMALL BUSINESS
+CUST-0015,First15,Last15,Customer15@Example.COM,f,1975-04-16,columbus,oh,retail
+CUST-0016,First16,Last16,Customer16@Example.COM,MALE,1976-05-17,Cleveland,OH,Commercial
+CUST-0017,First17,Last17,Customer17@Example.COM,Female,1977-06-18,CINCINNATI,oh,SMALL BUSINESS
+CUST-0018,First18,Last18,,f,1978-07-19,Dayton,OH,retail
+CUST-0019,First19,Last19,Customer19@Example.COM,MALE,1979-08-20,Toledo,mi,Commercial
+CUST-0020,First20,Last20,Customer20@Example.COM,Female,1980-09-21,columbus,oh,SMALL BUSINESS
+CUST-0021,First21,Last21,Customer21@Example.COM,f,1981-10-22,Cleveland,OH,retail
+CUST-0022,First22,Last22,Customer22@Example.COM,MALE,1982-11-23,CINCINNATI,oh,Commercial
+CUST-0023,First23,Last23,Customer23@Example.COM,Female,1983-12-24,Dayton,OH,SMALL BUSINESS
+CUST-0024,First24,Last24,Customer24@Example.COM,f,1984-01-25,Toledo,mi,retail
+CUST-0025,First25,Last25,Customer25@Example.COM,MALE,1985-02-26,columbus,oh,Commercial
+CUST-0001,First1,Last1,Customer1@Example.COM,MALE,1961-02-02,Cleveland,OH,Commercial

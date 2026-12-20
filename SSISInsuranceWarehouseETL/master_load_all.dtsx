@@ -1,0 +1,40 @@
+<?xml version="1.0"?>
+<DTS:Executable xmlns:DTS="www.microsoft.com/SqlServer/Dts" DTS:refId="Package" DTS:CreationName="Microsoft.Package" DTS:ExecutableType="Microsoft.Package" DTS:ObjectName="master_load_all" DTS:DTSID="{980E1551-EB22-4B4F-9C6F-FAD3B2F2A031}" DTS:VersionBuild="1" DTS:VersionGUID="{6E25CC87-A9B7-4049-AAAD-971A28EC28A7}" DTS:CreatorName="Adithya Madala" DTS:PackageType="5">
+  <DTS:Property DTS:Name="PackageFormatVersion">8</DTS:Property>
+  <DTS:ConnectionManagers>
+    <DTS:ConnectionManager DTS:refId="Package.ConnectionManagers[WarehouseDB]" DTS:CreationName="OLEDB" DTS:DTSID="{FB864C1D-7384-4AD4-ACB8-5B12214C2D0B}" DTS:ObjectName="WarehouseDB">
+      <DTS:ObjectData>
+        <DTS:ConnectionManager DTS:ConnectionString="Data Source=localhost;Initial Catalog=InsuranceDW;Provider=MSOLEDBSQL;Integrated Security=SSPI;Auto Translate=False;" />
+      </DTS:ObjectData>
+    </DTS:ConnectionManager>
+  </DTS:ConnectionManagers>
+  <DTS:Variables>
+  </DTS:Variables>
+  <DTS:Executables>
+    <DTS:Executable DTS:refId="Package\EXEC Load Bronze Package" DTS:CreationName="Microsoft.ExecutePackageTask" DTS:ExecutableType="Microsoft.ExecutePackageTask" DTS:ObjectName="EXEC Load Bronze Package" DTS:DTSID="{7A7FCA98-A3BE-497C-8796-2D62A8DF4C02}">
+      <DTS:ObjectData>
+        <ExecutePackageTask><UseProjectReference>True</UseProjectReference><PackageName>load_bronze.dtsx</PackageName></ExecutePackageTask>
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable DTS:refId="Package\SQL Load Silver Layer" DTS:CreationName="Microsoft.ExecuteSQLTask" DTS:ExecutableType="Microsoft.ExecuteSQLTask" DTS:ObjectName="SQL Load Silver Layer" DTS:DTSID="{8AA5283E-3E95-4229-ACC3-D30FD13E34FF}">
+      <DTS:ObjectData>
+        <SQLTask:SqlTaskData xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" SQLTask:Connection="{FB864C1D-7384-4AD4-ACB8-5B12214C2D0B}" SQLTask:SqlStatementSource="EXEC silver.usp_LoadSilver;" />
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable DTS:refId="Package\SQL Load Gold Layer" DTS:CreationName="Microsoft.ExecuteSQLTask" DTS:ExecutableType="Microsoft.ExecuteSQLTask" DTS:ObjectName="SQL Load Gold Layer" DTS:DTSID="{469DE466-79BD-4B6A-8DFC-3FB92DC99916}">
+      <DTS:ObjectData>
+        <SQLTask:SqlTaskData xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" SQLTask:Connection="{FB864C1D-7384-4AD4-ACB8-5B12214C2D0B}" SQLTask:SqlStatementSource="EXEC gold.usp_LoadGold;" />
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable DTS:refId="Package\SQL Run Data Quality Checks" DTS:CreationName="Microsoft.ExecuteSQLTask" DTS:ExecutableType="Microsoft.ExecuteSQLTask" DTS:ObjectName="SQL Run Data Quality Checks" DTS:DTSID="{7F6DAE9A-B021-4696-B691-034F0D98895F}">
+      <DTS:ObjectData>
+        <SQLTask:SqlTaskData xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" SQLTask:Connection="{FB864C1D-7384-4AD4-ACB8-5B12214C2D0B}" SQLTask:SqlStatementSource="SELECT COUNT(*) AS gold_claim_rows FROM gold.fact_claims; SELECT COUNT(*) AS gold_payment_rows FROM gold.fact_premium_payments;" />
+      </DTS:ObjectData>
+    </DTS:Executable>
+  </DTS:Executables>
+  <DTS:PrecedenceConstraints>
+    <DTS:PrecedenceConstraint DTS:refId="Package.PrecedenceConstraints[EXEC Load Bronze Package to SQL Load Silver Layer]" DTS:CreationName="" DTS:ObjectName="EXEC Load Bronze Package to SQL Load Silver Layer" DTS:DTSID="{D9DB2570-303F-41C5-9FC3-78CEA99A6563}" DTS:From="Package\EXEC Load Bronze Package" DTS:To="Package\SQL Load Silver Layer" DTS:LogicalAnd="True" DTS:EvalOp="1" DTS:Value="0" />
+    <DTS:PrecedenceConstraint DTS:refId="Package.PrecedenceConstraints[SQL Load Silver Layer to SQL Load Gold Layer]" DTS:CreationName="" DTS:ObjectName="SQL Load Silver Layer to SQL Load Gold Layer" DTS:DTSID="{4717CD61-0041-4CCE-AC57-9A183A6520F7}" DTS:From="Package\SQL Load Silver Layer" DTS:To="Package\SQL Load Gold Layer" DTS:LogicalAnd="True" DTS:EvalOp="1" DTS:Value="0" />
+    <DTS:PrecedenceConstraint DTS:refId="Package.PrecedenceConstraints[SQL Load Gold Layer to SQL Run Data Quality Checks]" DTS:CreationName="" DTS:ObjectName="SQL Load Gold Layer to SQL Run Data Quality Checks" DTS:DTSID="{48FF62A6-F81D-4A6B-A144-FB7AB0115E88}" DTS:From="Package\SQL Load Gold Layer" DTS:To="Package\SQL Run Data Quality Checks" DTS:LogicalAnd="True" DTS:EvalOp="1" DTS:Value="0" />
+  </DTS:PrecedenceConstraints>
+</DTS:Executable>

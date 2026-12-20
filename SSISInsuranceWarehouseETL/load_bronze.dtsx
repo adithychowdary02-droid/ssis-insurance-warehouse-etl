@@ -1,0 +1,496 @@
+<?xml version="1.0"?>
+<DTS:Executable xmlns:DTS="www.microsoft.com/SqlServer/Dts" DTS:refId="Package" DTS:CreationName="Microsoft.Package" DTS:ExecutableType="Microsoft.Package" DTS:ObjectName="load_bronze" DTS:DTSID="{AED36FA1-82E8-4FEC-83BC-363FE60A5A9A}" DTS:VersionBuild="1" DTS:VersionGUID="{7EFD934E-DDE5-4A00-8087-39B8B893CA03}" DTS:CreatorName="Adithya Madala" DTS:PackageType="5">
+  <DTS:Property DTS:Name="PackageFormatVersion">8</DTS:Property>
+  <DTS:ConnectionManagers>
+    <DTS:ConnectionManager DTS:refId="Package.ConnectionManagers[WarehouseDB]" DTS:CreationName="OLEDB" DTS:DTSID="{FB864C1D-7384-4AD4-ACB8-5B12214C2D0B}" DTS:ObjectName="WarehouseDB">
+      <DTS:ObjectData>
+        <DTS:ConnectionManager DTS:ConnectionString="Data Source=localhost;Initial Catalog=InsuranceDW;Provider=MSOLEDBSQL;Integrated Security=SSPI;Auto Translate=False;" />
+      </DTS:ObjectData>
+    </DTS:ConnectionManager>
+    <DTS:ConnectionManager DTS:refId="Package.ConnectionManagers[FF_CrmCustomers]" DTS:CreationName="FLATFILE" DTS:DTSID="{CF52BB6D-C160-40AE-A7E8-4E9344816E00}" DTS:ObjectName="FF_CrmCustomers">
+      <DTS:ObjectData>
+        <DTS:ConnectionManager DTS:Format="Delimited" DTS:LocaleID="1033" DTS:HeaderRowDelimiter="_x000D__x000A_" DTS:ColumnNamesInFirstDataRow="True" DTS:RowDelimiter="" DTS:TextQualifier="_x0022_" DTS:CodePage="1252" DTS:ConnectionString="C:\SSISData\datasets\crm_customers.csv">
+          <DTS:FlatFileColumns>
+          <DTS:FlatFileColumn DTS:ObjectName="customer_id" DTS:DataType="129" DTS:MaximumWidth="255" DTS:ColumnDelimiter="_x002C_" DTS:TextQualified="True" />
+          <DTS:FlatFileColumn DTS:ObjectName="first_name" DTS:DataType="129" DTS:MaximumWidth="255" DTS:ColumnDelimiter="_x002C_" DTS:TextQualified="True" />
+          <DTS:FlatFileColumn DTS:ObjectName="last_name" DTS:DataType="129" DTS:MaximumWidth="255" DTS:ColumnDelimiter="_x002C_" DTS:TextQualified="True" />
+          <DTS:FlatFileColumn DTS:ObjectName="email" DTS:DataType="129" DTS:MaximumWidth="255" DTS:ColumnDelimiter="_x002C_" DTS:TextQualified="True" />
+          <DTS:FlatFileColumn DTS:ObjectName="gender" DTS:DataType="129" DTS:MaximumWidth="255" DTS:ColumnDelimiter="_x002C_" DTS:TextQualified="True" />
+          <DTS:FlatFileColumn DTS:ObjectName="birth_date" DTS:DataType="129" DTS:MaximumWidth="255" DTS:ColumnDelimiter="_x002C_" DTS:TextQualified="True" />
+          <DTS:FlatFileColumn DTS:ObjectName="city" DTS:DataType="129" DTS:MaximumWidth="255" DTS:ColumnDelimiter="_x002C_" DTS:TextQualified="True" />
+          <DTS:FlatFileColumn DTS:ObjectName="state_code" DTS:DataType="129" DTS:MaximumWidth="255" DTS:ColumnDelimiter="_x002C_" DTS:TextQualified="True" />
+          <DTS:FlatFileColumn DTS:ObjectName="segment" DTS:DataType="129" DTS:MaximumWidth="255" DTS:ColumnDelimiter="_x000D__x000A_" DTS:TextQualified="True" />
+          </DTS:FlatFileColumns>
+        </DTS:ConnectionManager>
+      </DTS:ObjectData>
+    </DTS:ConnectionManager>
+    <DTS:ConnectionManager DTS:refId="Package.ConnectionManagers[FF_Policies]" DTS:CreationName="FLATFILE" DTS:DTSID="{E1D62D52-8B86-4CC7-9A7F-E7FDDEF97307}" DTS:ObjectName="FF_Policies">
+      <DTS:ObjectData>
+        <DTS:ConnectionManager DTS:Format="Delimited" DTS:LocaleID="1033" DTS:HeaderRowDelimiter="_x000D__x000A_" DTS:ColumnNamesInFirstDataRow="True" DTS:RowDelimiter="" DTS:TextQualifier="_x0022_" DTS:CodePage="1252" DTS:ConnectionString="C:\SSISData\datasets\policy_admin_policies.csv">
+          <DTS:FlatFileColumns>
+          <DTS:FlatFileColumn DTS:ObjectName="policy_number" DTS:DataType="129" DTS:MaximumWidth="255" DTS:ColumnDelimiter="_x002C_" DTS:TextQualified="True" />
+          <DTS:FlatFileColumn DTS:ObjectName="customer_id" DTS:DataType="129" DTS:MaximumWidth="255" DTS:ColumnDelimiter="_x002C_" DTS:TextQualified="True" />
+          <DTS:FlatFileColumn DTS:ObjectName="product_code" DTS:DataType="129" DTS:MaximumWidth="255" DTS:ColumnDelimiter="_x002C_" DTS:TextQualified="True" />
+          <DTS:FlatFileColumn DTS:ObjectName="policy_status" DTS:DataType="129" DTS:MaximumWidth="255" DTS:ColumnDelimiter="_x002C_" DTS:TextQualified="True" />
+          <DTS:FlatFileColumn DTS:ObjectName="effective_date" DTS:DataType="129" DTS:MaximumWidth="255" DTS:ColumnDelimiter="_x002C_" DTS:TextQualified="True" />
+          <DTS:FlatFileColumn DTS:ObjectName="expiration_date" DTS:DataType="129" DTS:MaximumWidth="255" DTS:ColumnDelimiter="_x002C_" DTS:TextQualified="True" />
+          <DTS:FlatFileColumn DTS:ObjectName="annual_premium" DTS:DataType="129" DTS:MaximumWidth="255" DTS:ColumnDelimiter="_x002C_" DTS:TextQualified="True" />
+          <DTS:FlatFileColumn DTS:ObjectName="state_code" DTS:DataType="129" DTS:MaximumWidth="255" DTS:ColumnDelimiter="_x000D__x000A_" DTS:TextQualified="True" />
+          </DTS:FlatFileColumns>
+        </DTS:ConnectionManager>
+      </DTS:ObjectData>
+    </DTS:ConnectionManager>
+    <DTS:ConnectionManager DTS:refId="Package.ConnectionManagers[FF_Claims]" DTS:CreationName="FLATFILE" DTS:DTSID="{BE340556-0B34-45F3-A781-AB3F0983002F}" DTS:ObjectName="FF_Claims">
+      <DTS:ObjectData>
+        <DTS:ConnectionManager DTS:Format="Delimited" DTS:LocaleID="1033" DTS:HeaderRowDelimiter="_x000D__x000A_" DTS:ColumnNamesInFirstDataRow="True" DTS:RowDelimiter="" DTS:TextQualifier="_x0022_" DTS:CodePage="1252" DTS:ConnectionString="C:\SSISData\datasets\claims_system_claims.csv">
+          <DTS:FlatFileColumns>
+          <DTS:FlatFileColumn DTS:ObjectName="claim_number" DTS:DataType="129" DTS:MaximumWidth="255" DTS:ColumnDelimiter="_x002C_" DTS:TextQualified="True" />
+          <DTS:FlatFileColumn DTS:ObjectName="policy_number" DTS:DataType="129" DTS:MaximumWidth="255" DTS:ColumnDelimiter="_x002C_" DTS:TextQualified="True" />
+          <DTS:FlatFileColumn DTS:ObjectName="claim_type" DTS:DataType="129" DTS:MaximumWidth="255" DTS:ColumnDelimiter="_x002C_" DTS:TextQualified="True" />
+          <DTS:FlatFileColumn DTS:ObjectName="claim_status" DTS:DataType="129" DTS:MaximumWidth="255" DTS:ColumnDelimiter="_x002C_" DTS:TextQualified="True" />
+          <DTS:FlatFileColumn DTS:ObjectName="loss_date" DTS:DataType="129" DTS:MaximumWidth="255" DTS:ColumnDelimiter="_x002C_" DTS:TextQualified="True" />
+          <DTS:FlatFileColumn DTS:ObjectName="reported_date" DTS:DataType="129" DTS:MaximumWidth="255" DTS:ColumnDelimiter="_x002C_" DTS:TextQualified="True" />
+          <DTS:FlatFileColumn DTS:ObjectName="paid_amount" DTS:DataType="129" DTS:MaximumWidth="255" DTS:ColumnDelimiter="_x002C_" DTS:TextQualified="True" />
+          <DTS:FlatFileColumn DTS:ObjectName="reserve_amount" DTS:DataType="129" DTS:MaximumWidth="255" DTS:ColumnDelimiter="_x000D__x000A_" DTS:TextQualified="True" />
+          </DTS:FlatFileColumns>
+        </DTS:ConnectionManager>
+      </DTS:ObjectData>
+    </DTS:ConnectionManager>
+    <DTS:ConnectionManager DTS:refId="Package.ConnectionManagers[FF_Payments]" DTS:CreationName="FLATFILE" DTS:DTSID="{05587E24-1AB9-4ADE-8F0F-74014B4FFA7E}" DTS:ObjectName="FF_Payments">
+      <DTS:ObjectData>
+        <DTS:ConnectionManager DTS:Format="Delimited" DTS:LocaleID="1033" DTS:HeaderRowDelimiter="_x000D__x000A_" DTS:ColumnNamesInFirstDataRow="True" DTS:RowDelimiter="" DTS:TextQualifier="_x0022_" DTS:CodePage="1252" DTS:ConnectionString="C:\SSISData\datasets\billing_payments.csv">
+          <DTS:FlatFileColumns>
+          <DTS:FlatFileColumn DTS:ObjectName="payment_id" DTS:DataType="129" DTS:MaximumWidth="255" DTS:ColumnDelimiter="_x002C_" DTS:TextQualified="True" />
+          <DTS:FlatFileColumn DTS:ObjectName="policy_number" DTS:DataType="129" DTS:MaximumWidth="255" DTS:ColumnDelimiter="_x002C_" DTS:TextQualified="True" />
+          <DTS:FlatFileColumn DTS:ObjectName="payment_date" DTS:DataType="129" DTS:MaximumWidth="255" DTS:ColumnDelimiter="_x002C_" DTS:TextQualified="True" />
+          <DTS:FlatFileColumn DTS:ObjectName="amount" DTS:DataType="129" DTS:MaximumWidth="255" DTS:ColumnDelimiter="_x002C_" DTS:TextQualified="True" />
+          <DTS:FlatFileColumn DTS:ObjectName="payment_method" DTS:DataType="129" DTS:MaximumWidth="255" DTS:ColumnDelimiter="_x002C_" DTS:TextQualified="True" />
+          <DTS:FlatFileColumn DTS:ObjectName="payment_status" DTS:DataType="129" DTS:MaximumWidth="255" DTS:ColumnDelimiter="_x000D__x000A_" DTS:TextQualified="True" />
+          </DTS:FlatFileColumns>
+        </DTS:ConnectionManager>
+      </DTS:ObjectData>
+    </DTS:ConnectionManager>
+  </DTS:ConnectionManagers>
+  <DTS:Variables>
+    <DTS:Variable DTS:Namespace="User" DTS:ObjectName="BasePath" DTS:DTSID="{78B6DB3C-9D68-4408-AC87-4BC7AED52E99}">
+      <DTS:VariableValue DTS:DataType="8">C:\SSISData\datasets</DTS:VariableValue>
+    </DTS:Variable>
+  </DTS:Variables>
+  <DTS:Executables>
+    <DTS:Executable DTS:refId="Package\SQL Truncate Bronze Tables" DTS:CreationName="Microsoft.ExecuteSQLTask" DTS:ExecutableType="Microsoft.ExecuteSQLTask" DTS:ObjectName="SQL Truncate Bronze Tables" DTS:DTSID="{C4906216-6E11-4A65-856F-47675B6A95C6}">
+      <DTS:ObjectData>
+        <SQLTask:SqlTaskData xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" SQLTask:Connection="{FB864C1D-7384-4AD4-ACB8-5B12214C2D0B}" SQLTask:SqlStatementSource="TRUNCATE TABLE bronze.crm_customers; TRUNCATE TABLE bronze.policy_admin_policies; TRUNCATE TABLE bronze.claims_system_claims; TRUNCATE TABLE bronze.billing_payments;" />
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable DTS:refId="Package\DFT Load CrmCustomers" DTS:CreationName="Microsoft.Pipeline" DTS:ExecutableType="Microsoft.Pipeline" DTS:ObjectName="DFT Load CrmCustomers" DTS:DTSID="{1E9721A2-03C0-4133-A93F-301D6159B2C2}">
+      <DTS:ObjectData>
+        <pipeline version="1">
+          <components>
+            <component refId="Package\DFT Load CrmCustomers\Flat File Source" componentClassID="Microsoft.FlatFileSource" name="Flat File Source" usesDispositions="true" version="1">
+              <properties>
+                <property dataType="System.Boolean" name="RetainNulls">false</property>
+              </properties>
+              <connections>
+                <connection refId="Package\DFT Load CrmCustomers\Flat File Source.Connections[FlatFileConnection]" name="FlatFileConnection" connectionManagerID="Package.ConnectionManagers[FF_CrmCustomers]" connectionManagerRefId="Package.ConnectionManagers[FF_CrmCustomers]" />
+              </connections>
+              <outputs>
+                <output refId="Package\DFT Load CrmCustomers\Flat File Source.Outputs[Flat File Source Output]" name="Flat File Source Output">
+                  <outputColumns>
+                  <outputColumn refId="Package\DFT Load CrmCustomers\Flat File Source.Outputs[Flat File Source Output].Columns[customer_id]" name="customer_id" dataType="str" length="255" codePage="1252" />
+                  <outputColumn refId="Package\DFT Load CrmCustomers\Flat File Source.Outputs[Flat File Source Output].Columns[first_name]" name="first_name" dataType="str" length="255" codePage="1252" />
+                  <outputColumn refId="Package\DFT Load CrmCustomers\Flat File Source.Outputs[Flat File Source Output].Columns[last_name]" name="last_name" dataType="str" length="255" codePage="1252" />
+                  <outputColumn refId="Package\DFT Load CrmCustomers\Flat File Source.Outputs[Flat File Source Output].Columns[email]" name="email" dataType="str" length="255" codePage="1252" />
+                  <outputColumn refId="Package\DFT Load CrmCustomers\Flat File Source.Outputs[Flat File Source Output].Columns[gender]" name="gender" dataType="str" length="255" codePage="1252" />
+                  <outputColumn refId="Package\DFT Load CrmCustomers\Flat File Source.Outputs[Flat File Source Output].Columns[birth_date]" name="birth_date" dataType="str" length="255" codePage="1252" />
+                  <outputColumn refId="Package\DFT Load CrmCustomers\Flat File Source.Outputs[Flat File Source Output].Columns[city]" name="city" dataType="str" length="255" codePage="1252" />
+                  <outputColumn refId="Package\DFT Load CrmCustomers\Flat File Source.Outputs[Flat File Source Output].Columns[state_code]" name="state_code" dataType="str" length="255" codePage="1252" />
+                  <outputColumn refId="Package\DFT Load CrmCustomers\Flat File Source.Outputs[Flat File Source Output].Columns[segment]" name="segment" dataType="str" length="255" codePage="1252" />
+                  </outputColumns>
+                  <externalMetadataColumns isUsed="True">
+                  <externalMetadataColumn refId="Package\DFT Load CrmCustomers\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[customer_id]" name="customer_id" dataType="str" length="255" codePage="1252" />
+                  <externalMetadataColumn refId="Package\DFT Load CrmCustomers\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[first_name]" name="first_name" dataType="str" length="255" codePage="1252" />
+                  <externalMetadataColumn refId="Package\DFT Load CrmCustomers\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[last_name]" name="last_name" dataType="str" length="255" codePage="1252" />
+                  <externalMetadataColumn refId="Package\DFT Load CrmCustomers\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[email]" name="email" dataType="str" length="255" codePage="1252" />
+                  <externalMetadataColumn refId="Package\DFT Load CrmCustomers\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[gender]" name="gender" dataType="str" length="255" codePage="1252" />
+                  <externalMetadataColumn refId="Package\DFT Load CrmCustomers\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[birth_date]" name="birth_date" dataType="str" length="255" codePage="1252" />
+                  <externalMetadataColumn refId="Package\DFT Load CrmCustomers\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[city]" name="city" dataType="str" length="255" codePage="1252" />
+                  <externalMetadataColumn refId="Package\DFT Load CrmCustomers\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[state_code]" name="state_code" dataType="str" length="255" codePage="1252" />
+                  <externalMetadataColumn refId="Package\DFT Load CrmCustomers\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[segment]" name="segment" dataType="str" length="255" codePage="1252" />
+                  </externalMetadataColumns>
+                </output>
+                <output refId="Package\DFT Load CrmCustomers\Flat File Source.Outputs[Flat File Source Error Output]" name="Flat File Source Error Output" isErrorOut="true">
+                  <outputColumns>
+                    <outputColumn refId="Package\DFT Load CrmCustomers\Flat File Source.Outputs[Flat File Source Error Output].Columns[Flat File Source Error Output Column]" name="Flat File Source Error Output Column" dataType="text" codePage="1252" />
+                    <outputColumn refId="Package\DFT Load CrmCustomers\Flat File Source.Outputs[Flat File Source Error Output].Columns[ErrorCode]" name="ErrorCode" dataType="i4" specialFlags="1" />
+                    <outputColumn refId="Package\DFT Load CrmCustomers\Flat File Source.Outputs[Flat File Source Error Output].Columns[ErrorColumn]" name="ErrorColumn" dataType="i4" specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component refId="Package\DFT Load CrmCustomers\OLE DB Destination" componentClassID="Microsoft.OLEDBDestination" name="OLE DB Destination" usesDispositions="true" version="4">
+              <properties>
+                <property dataType="System.Int32" name="CommandTimeout">0</property>
+                <property dataType="System.String" name="OpenRowset">[bronze].[crm_customers]</property>
+                <property dataType="System.String" name="OpenRowsetVariable"></property>
+                <property dataType="System.String" name="SqlCommand"></property>
+                <property dataType="System.Int32" name="DefaultCodePage">1252</property>
+                <property dataType="System.Boolean" name="AlwaysUseDefaultCodePage">false</property>
+                <property dataType="System.Int32" name="AccessMode">3</property>
+                <property dataType="System.Boolean" name="FastLoadKeepIdentity">false</property>
+                <property dataType="System.Boolean" name="FastLoadKeepNulls">false</property>
+                <property dataType="System.String" name="FastLoadOptions">TABLOCK,CHECK_CONSTRAINTS</property>
+                <property dataType="System.Int32" name="FastLoadMaxInsertCommitSize">2147483647</property>
+              </properties>
+              <connections>
+                <connection refId="Package\DFT Load CrmCustomers\OLE DB Destination.Connections[OleDbConnection]" name="OleDbConnection" connectionManagerID="Package.ConnectionManagers[WarehouseDB]" connectionManagerRefId="Package.ConnectionManagers[WarehouseDB]" />
+              </connections>
+              <inputs>
+                <input refId="Package\DFT Load CrmCustomers\OLE DB Destination.Inputs[OLE DB Destination Input]" name="OLE DB Destination Input" hasSideEffects="true">
+                  <inputColumns>
+                  <inputColumn refId="Package\DFT Load CrmCustomers\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[customer_id]" cachedName="customer_id" cachedDataType="str" cachedLength="255" cachedCodepage="1252" lineageId="Package\DFT Load CrmCustomers\Flat File Source.Outputs[Flat File Source Output].Columns[customer_id]" externalMetadataColumnId="Package\DFT Load CrmCustomers\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[customer_id]" />
+                  <inputColumn refId="Package\DFT Load CrmCustomers\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[first_name]" cachedName="first_name" cachedDataType="str" cachedLength="255" cachedCodepage="1252" lineageId="Package\DFT Load CrmCustomers\Flat File Source.Outputs[Flat File Source Output].Columns[first_name]" externalMetadataColumnId="Package\DFT Load CrmCustomers\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[first_name]" />
+                  <inputColumn refId="Package\DFT Load CrmCustomers\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[last_name]" cachedName="last_name" cachedDataType="str" cachedLength="255" cachedCodepage="1252" lineageId="Package\DFT Load CrmCustomers\Flat File Source.Outputs[Flat File Source Output].Columns[last_name]" externalMetadataColumnId="Package\DFT Load CrmCustomers\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[last_name]" />
+                  <inputColumn refId="Package\DFT Load CrmCustomers\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[email]" cachedName="email" cachedDataType="str" cachedLength="255" cachedCodepage="1252" lineageId="Package\DFT Load CrmCustomers\Flat File Source.Outputs[Flat File Source Output].Columns[email]" externalMetadataColumnId="Package\DFT Load CrmCustomers\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[email]" />
+                  <inputColumn refId="Package\DFT Load CrmCustomers\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[gender]" cachedName="gender" cachedDataType="str" cachedLength="255" cachedCodepage="1252" lineageId="Package\DFT Load CrmCustomers\Flat File Source.Outputs[Flat File Source Output].Columns[gender]" externalMetadataColumnId="Package\DFT Load CrmCustomers\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[gender]" />
+                  <inputColumn refId="Package\DFT Load CrmCustomers\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[birth_date]" cachedName="birth_date" cachedDataType="str" cachedLength="255" cachedCodepage="1252" lineageId="Package\DFT Load CrmCustomers\Flat File Source.Outputs[Flat File Source Output].Columns[birth_date]" externalMetadataColumnId="Package\DFT Load CrmCustomers\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[birth_date]" />
+                  <inputColumn refId="Package\DFT Load CrmCustomers\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[city]" cachedName="city" cachedDataType="str" cachedLength="255" cachedCodepage="1252" lineageId="Package\DFT Load CrmCustomers\Flat File Source.Outputs[Flat File Source Output].Columns[city]" externalMetadataColumnId="Package\DFT Load CrmCustomers\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[city]" />
+                  <inputColumn refId="Package\DFT Load CrmCustomers\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[state_code]" cachedName="state_code" cachedDataType="str" cachedLength="255" cachedCodepage="1252" lineageId="Package\DFT Load CrmCustomers\Flat File Source.Outputs[Flat File Source Output].Columns[state_code]" externalMetadataColumnId="Package\DFT Load CrmCustomers\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[state_code]" />
+                  <inputColumn refId="Package\DFT Load CrmCustomers\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[segment]" cachedName="segment" cachedDataType="str" cachedLength="255" cachedCodepage="1252" lineageId="Package\DFT Load CrmCustomers\Flat File Source.Outputs[Flat File Source Output].Columns[segment]" externalMetadataColumnId="Package\DFT Load CrmCustomers\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[segment]" />
+                  </inputColumns>
+                  <externalMetadataColumns isUsed="True">
+                  <externalMetadataColumn refId="Package\DFT Load CrmCustomers\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[customer_id]" name="customer_id" dataType="str" length="255" codePage="1252" />
+                  <externalMetadataColumn refId="Package\DFT Load CrmCustomers\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[first_name]" name="first_name" dataType="str" length="255" codePage="1252" />
+                  <externalMetadataColumn refId="Package\DFT Load CrmCustomers\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[last_name]" name="last_name" dataType="str" length="255" codePage="1252" />
+                  <externalMetadataColumn refId="Package\DFT Load CrmCustomers\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[email]" name="email" dataType="str" length="255" codePage="1252" />
+                  <externalMetadataColumn refId="Package\DFT Load CrmCustomers\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[gender]" name="gender" dataType="str" length="255" codePage="1252" />
+                  <externalMetadataColumn refId="Package\DFT Load CrmCustomers\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[birth_date]" name="birth_date" dataType="str" length="255" codePage="1252" />
+                  <externalMetadataColumn refId="Package\DFT Load CrmCustomers\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[city]" name="city" dataType="str" length="255" codePage="1252" />
+                  <externalMetadataColumn refId="Package\DFT Load CrmCustomers\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[state_code]" name="state_code" dataType="str" length="255" codePage="1252" />
+                  <externalMetadataColumn refId="Package\DFT Load CrmCustomers\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[segment]" name="segment" dataType="str" length="255" codePage="1252" />
+                  </externalMetadataColumns>
+                </input>
+              </inputs>
+              <outputs>
+                <output refId="Package\DFT Load CrmCustomers\OLE DB Destination.Outputs[OLE DB Destination Error Output]" name="OLE DB Destination Error Output" isErrorOut="true" exclusionGroup="1">
+                  <outputColumns>
+                    <outputColumn refId="Package\DFT Load CrmCustomers\OLE DB Destination.Outputs[OLE DB Destination Error Output].Columns[ErrorCode]" name="ErrorCode" dataType="i4" specialFlags="1" />
+                    <outputColumn refId="Package\DFT Load CrmCustomers\OLE DB Destination.Outputs[OLE DB Destination Error Output].Columns[ErrorColumn]" name="ErrorColumn" dataType="i4" specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+          </components>
+          <paths>
+            <path refId="Package\DFT Load CrmCustomers.Paths[Flat File Source Output]" name="Flat File Source Output" startId="Package\DFT Load CrmCustomers\Flat File Source.Outputs[Flat File Source Output]" endId="Package\DFT Load CrmCustomers\OLE DB Destination.Inputs[OLE DB Destination Input]" />
+          </paths>
+        </pipeline>
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable DTS:refId="Package\DFT Load Policies" DTS:CreationName="Microsoft.Pipeline" DTS:ExecutableType="Microsoft.Pipeline" DTS:ObjectName="DFT Load Policies" DTS:DTSID="{97382F94-7D2A-43D2-926B-9B31735FA9D7}">
+      <DTS:ObjectData>
+        <pipeline version="1">
+          <components>
+            <component refId="Package\DFT Load Policies\Flat File Source" componentClassID="Microsoft.FlatFileSource" name="Flat File Source" usesDispositions="true" version="1">
+              <properties>
+                <property dataType="System.Boolean" name="RetainNulls">false</property>
+              </properties>
+              <connections>
+                <connection refId="Package\DFT Load Policies\Flat File Source.Connections[FlatFileConnection]" name="FlatFileConnection" connectionManagerID="Package.ConnectionManagers[FF_Policies]" connectionManagerRefId="Package.ConnectionManagers[FF_Policies]" />
+              </connections>
+              <outputs>
+                <output refId="Package\DFT Load Policies\Flat File Source.Outputs[Flat File Source Output]" name="Flat File Source Output">
+                  <outputColumns>
+                  <outputColumn refId="Package\DFT Load Policies\Flat File Source.Outputs[Flat File Source Output].Columns[policy_number]" name="policy_number" dataType="str" length="255" codePage="1252" />
+                  <outputColumn refId="Package\DFT Load Policies\Flat File Source.Outputs[Flat File Source Output].Columns[customer_id]" name="customer_id" dataType="str" length="255" codePage="1252" />
+                  <outputColumn refId="Package\DFT Load Policies\Flat File Source.Outputs[Flat File Source Output].Columns[product_code]" name="product_code" dataType="str" length="255" codePage="1252" />
+                  <outputColumn refId="Package\DFT Load Policies\Flat File Source.Outputs[Flat File Source Output].Columns[policy_status]" name="policy_status" dataType="str" length="255" codePage="1252" />
+                  <outputColumn refId="Package\DFT Load Policies\Flat File Source.Outputs[Flat File Source Output].Columns[effective_date]" name="effective_date" dataType="str" length="255" codePage="1252" />
+                  <outputColumn refId="Package\DFT Load Policies\Flat File Source.Outputs[Flat File Source Output].Columns[expiration_date]" name="expiration_date" dataType="str" length="255" codePage="1252" />
+                  <outputColumn refId="Package\DFT Load Policies\Flat File Source.Outputs[Flat File Source Output].Columns[annual_premium]" name="annual_premium" dataType="str" length="255" codePage="1252" />
+                  <outputColumn refId="Package\DFT Load Policies\Flat File Source.Outputs[Flat File Source Output].Columns[state_code]" name="state_code" dataType="str" length="255" codePage="1252" />
+                  </outputColumns>
+                  <externalMetadataColumns isUsed="True">
+                  <externalMetadataColumn refId="Package\DFT Load Policies\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[policy_number]" name="policy_number" dataType="str" length="255" codePage="1252" />
+                  <externalMetadataColumn refId="Package\DFT Load Policies\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[customer_id]" name="customer_id" dataType="str" length="255" codePage="1252" />
+                  <externalMetadataColumn refId="Package\DFT Load Policies\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[product_code]" name="product_code" dataType="str" length="255" codePage="1252" />
+                  <externalMetadataColumn refId="Package\DFT Load Policies\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[policy_status]" name="policy_status" dataType="str" length="255" codePage="1252" />
+                  <externalMetadataColumn refId="Package\DFT Load Policies\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[effective_date]" name="effective_date" dataType="str" length="255" codePage="1252" />
+                  <externalMetadataColumn refId="Package\DFT Load Policies\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[expiration_date]" name="expiration_date" dataType="str" length="255" codePage="1252" />
+                  <externalMetadataColumn refId="Package\DFT Load Policies\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[annual_premium]" name="annual_premium" dataType="str" length="255" codePage="1252" />
+                  <externalMetadataColumn refId="Package\DFT Load Policies\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[state_code]" name="state_code" dataType="str" length="255" codePage="1252" />
+                  </externalMetadataColumns>
+                </output>
+                <output refId="Package\DFT Load Policies\Flat File Source.Outputs[Flat File Source Error Output]" name="Flat File Source Error Output" isErrorOut="true">
+                  <outputColumns>
+                    <outputColumn refId="Package\DFT Load Policies\Flat File Source.Outputs[Flat File Source Error Output].Columns[Flat File Source Error Output Column]" name="Flat File Source Error Output Column" dataType="text" codePage="1252" />
+                    <outputColumn refId="Package\DFT Load Policies\Flat File Source.Outputs[Flat File Source Error Output].Columns[ErrorCode]" name="ErrorCode" dataType="i4" specialFlags="1" />
+                    <outputColumn refId="Package\DFT Load Policies\Flat File Source.Outputs[Flat File Source Error Output].Columns[ErrorColumn]" name="ErrorColumn" dataType="i4" specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component refId="Package\DFT Load Policies\OLE DB Destination" componentClassID="Microsoft.OLEDBDestination" name="OLE DB Destination" usesDispositions="true" version="4">
+              <properties>
+                <property dataType="System.Int32" name="CommandTimeout">0</property>
+                <property dataType="System.String" name="OpenRowset">[bronze].[policy_admin_policies]</property>
+                <property dataType="System.String" name="OpenRowsetVariable"></property>
+                <property dataType="System.String" name="SqlCommand"></property>
+                <property dataType="System.Int32" name="DefaultCodePage">1252</property>
+                <property dataType="System.Boolean" name="AlwaysUseDefaultCodePage">false</property>
+                <property dataType="System.Int32" name="AccessMode">3</property>
+                <property dataType="System.Boolean" name="FastLoadKeepIdentity">false</property>
+                <property dataType="System.Boolean" name="FastLoadKeepNulls">false</property>
+                <property dataType="System.String" name="FastLoadOptions">TABLOCK,CHECK_CONSTRAINTS</property>
+                <property dataType="System.Int32" name="FastLoadMaxInsertCommitSize">2147483647</property>
+              </properties>
+              <connections>
+                <connection refId="Package\DFT Load Policies\OLE DB Destination.Connections[OleDbConnection]" name="OleDbConnection" connectionManagerID="Package.ConnectionManagers[WarehouseDB]" connectionManagerRefId="Package.ConnectionManagers[WarehouseDB]" />
+              </connections>
+              <inputs>
+                <input refId="Package\DFT Load Policies\OLE DB Destination.Inputs[OLE DB Destination Input]" name="OLE DB Destination Input" hasSideEffects="true">
+                  <inputColumns>
+                  <inputColumn refId="Package\DFT Load Policies\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[policy_number]" cachedName="policy_number" cachedDataType="str" cachedLength="255" cachedCodepage="1252" lineageId="Package\DFT Load Policies\Flat File Source.Outputs[Flat File Source Output].Columns[policy_number]" externalMetadataColumnId="Package\DFT Load Policies\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[policy_number]" />
+                  <inputColumn refId="Package\DFT Load Policies\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[customer_id]" cachedName="customer_id" cachedDataType="str" cachedLength="255" cachedCodepage="1252" lineageId="Package\DFT Load Policies\Flat File Source.Outputs[Flat File Source Output].Columns[customer_id]" externalMetadataColumnId="Package\DFT Load Policies\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[customer_id]" />
+                  <inputColumn refId="Package\DFT Load Policies\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[product_code]" cachedName="product_code" cachedDataType="str" cachedLength="255" cachedCodepage="1252" lineageId="Package\DFT Load Policies\Flat File Source.Outputs[Flat File Source Output].Columns[product_code]" externalMetadataColumnId="Package\DFT Load Policies\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[product_code]" />
+                  <inputColumn refId="Package\DFT Load Policies\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[policy_status]" cachedName="policy_status" cachedDataType="str" cachedLength="255" cachedCodepage="1252" lineageId="Package\DFT Load Policies\Flat File Source.Outputs[Flat File Source Output].Columns[policy_status]" externalMetadataColumnId="Package\DFT Load Policies\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[policy_status]" />
+                  <inputColumn refId="Package\DFT Load Policies\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[effective_date]" cachedName="effective_date" cachedDataType="str" cachedLength="255" cachedCodepage="1252" lineageId="Package\DFT Load Policies\Flat File Source.Outputs[Flat File Source Output].Columns[effective_date]" externalMetadataColumnId="Package\DFT Load Policies\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[effective_date]" />
+                  <inputColumn refId="Package\DFT Load Policies\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[expiration_date]" cachedName="expiration_date" cachedDataType="str" cachedLength="255" cachedCodepage="1252" lineageId="Package\DFT Load Policies\Flat File Source.Outputs[Flat File Source Output].Columns[expiration_date]" externalMetadataColumnId="Package\DFT Load Policies\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[expiration_date]" />
+                  <inputColumn refId="Package\DFT Load Policies\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[annual_premium]" cachedName="annual_premium" cachedDataType="str" cachedLength="255" cachedCodepage="1252" lineageId="Package\DFT Load Policies\Flat File Source.Outputs[Flat File Source Output].Columns[annual_premium]" externalMetadataColumnId="Package\DFT Load Policies\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[annual_premium]" />
+                  <inputColumn refId="Package\DFT Load Policies\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[state_code]" cachedName="state_code" cachedDataType="str" cachedLength="255" cachedCodepage="1252" lineageId="Package\DFT Load Policies\Flat File Source.Outputs[Flat File Source Output].Columns[state_code]" externalMetadataColumnId="Package\DFT Load Policies\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[state_code]" />
+                  </inputColumns>
+                  <externalMetadataColumns isUsed="True">
+                  <externalMetadataColumn refId="Package\DFT Load Policies\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[policy_number]" name="policy_number" dataType="str" length="255" codePage="1252" />
+                  <externalMetadataColumn refId="Package\DFT Load Policies\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[customer_id]" name="customer_id" dataType="str" length="255" codePage="1252" />
+                  <externalMetadataColumn refId="Package\DFT Load Policies\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[product_code]" name="product_code" dataType="str" length="255" codePage="1252" />
+                  <externalMetadataColumn refId="Package\DFT Load Policies\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[policy_status]" name="policy_status" dataType="str" length="255" codePage="1252" />
+                  <externalMetadataColumn refId="Package\DFT Load Policies\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[effective_date]" name="effective_date" dataType="str" length="255" codePage="1252" />
+                  <externalMetadataColumn refId="Package\DFT Load Policies\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[expiration_date]" name="expiration_date" dataType="str" length="255" codePage="1252" />
+                  <externalMetadataColumn refId="Package\DFT Load Policies\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[annual_premium]" name="annual_premium" dataType="str" length="255" codePage="1252" />
+                  <externalMetadataColumn refId="Package\DFT Load Policies\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[state_code]" name="state_code" dataType="str" length="255" codePage="1252" />
+                  </externalMetadataColumns>
+                </input>
+              </inputs>
+              <outputs>
+                <output refId="Package\DFT Load Policies\OLE DB Destination.Outputs[OLE DB Destination Error Output]" name="OLE DB Destination Error Output" isErrorOut="true" exclusionGroup="1">
+                  <outputColumns>
+                    <outputColumn refId="Package\DFT Load Policies\OLE DB Destination.Outputs[OLE DB Destination Error Output].Columns[ErrorCode]" name="ErrorCode" dataType="i4" specialFlags="1" />
+                    <outputColumn refId="Package\DFT Load Policies\OLE DB Destination.Outputs[OLE DB Destination Error Output].Columns[ErrorColumn]" name="ErrorColumn" dataType="i4" specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+          </components>
+          <paths>
+            <path refId="Package\DFT Load Policies.Paths[Flat File Source Output]" name="Flat File Source Output" startId="Package\DFT Load Policies\Flat File Source.Outputs[Flat File Source Output]" endId="Package\DFT Load Policies\OLE DB Destination.Inputs[OLE DB Destination Input]" />
+          </paths>
+        </pipeline>
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable DTS:refId="Package\DFT Load Claims" DTS:CreationName="Microsoft.Pipeline" DTS:ExecutableType="Microsoft.Pipeline" DTS:ObjectName="DFT Load Claims" DTS:DTSID="{46D69BA6-A77C-44CC-AE76-A223ABB4B6B0}">
+      <DTS:ObjectData>
+        <pipeline version="1">
+          <components>
+            <component refId="Package\DFT Load Claims\Flat File Source" componentClassID="Microsoft.FlatFileSource" name="Flat File Source" usesDispositions="true" version="1">
+              <properties>
+                <property dataType="System.Boolean" name="RetainNulls">false</property>
+              </properties>
+              <connections>
+                <connection refId="Package\DFT Load Claims\Flat File Source.Connections[FlatFileConnection]" name="FlatFileConnection" connectionManagerID="Package.ConnectionManagers[FF_Claims]" connectionManagerRefId="Package.ConnectionManagers[FF_Claims]" />
+              </connections>
+              <outputs>
+                <output refId="Package\DFT Load Claims\Flat File Source.Outputs[Flat File Source Output]" name="Flat File Source Output">
+                  <outputColumns>
+                  <outputColumn refId="Package\DFT Load Claims\Flat File Source.Outputs[Flat File Source Output].Columns[claim_number]" name="claim_number" dataType="str" length="255" codePage="1252" />
+                  <outputColumn refId="Package\DFT Load Claims\Flat File Source.Outputs[Flat File Source Output].Columns[policy_number]" name="policy_number" dataType="str" length="255" codePage="1252" />
+                  <outputColumn refId="Package\DFT Load Claims\Flat File Source.Outputs[Flat File Source Output].Columns[claim_type]" name="claim_type" dataType="str" length="255" codePage="1252" />
+                  <outputColumn refId="Package\DFT Load Claims\Flat File Source.Outputs[Flat File Source Output].Columns[claim_status]" name="claim_status" dataType="str" length="255" codePage="1252" />
+                  <outputColumn refId="Package\DFT Load Claims\Flat File Source.Outputs[Flat File Source Output].Columns[loss_date]" name="loss_date" dataType="str" length="255" codePage="1252" />
+                  <outputColumn refId="Package\DFT Load Claims\Flat File Source.Outputs[Flat File Source Output].Columns[reported_date]" name="reported_date" dataType="str" length="255" codePage="1252" />
+                  <outputColumn refId="Package\DFT Load Claims\Flat File Source.Outputs[Flat File Source Output].Columns[paid_amount]" name="paid_amount" dataType="str" length="255" codePage="1252" />
+                  <outputColumn refId="Package\DFT Load Claims\Flat File Source.Outputs[Flat File Source Output].Columns[reserve_amount]" name="reserve_amount" dataType="str" length="255" codePage="1252" />
+                  </outputColumns>
+                  <externalMetadataColumns isUsed="True">
+                  <externalMetadataColumn refId="Package\DFT Load Claims\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[claim_number]" name="claim_number" dataType="str" length="255" codePage="1252" />
+                  <externalMetadataColumn refId="Package\DFT Load Claims\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[policy_number]" name="policy_number" dataType="str" length="255" codePage="1252" />
+                  <externalMetadataColumn refId="Package\DFT Load Claims\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[claim_type]" name="claim_type" dataType="str" length="255" codePage="1252" />
+                  <externalMetadataColumn refId="Package\DFT Load Claims\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[claim_status]" name="claim_status" dataType="str" length="255" codePage="1252" />
+                  <externalMetadataColumn refId="Package\DFT Load Claims\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[loss_date]" name="loss_date" dataType="str" length="255" codePage="1252" />
+                  <externalMetadataColumn refId="Package\DFT Load Claims\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[reported_date]" name="reported_date" dataType="str" length="255" codePage="1252" />
+                  <externalMetadataColumn refId="Package\DFT Load Claims\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[paid_amount]" name="paid_amount" dataType="str" length="255" codePage="1252" />
+                  <externalMetadataColumn refId="Package\DFT Load Claims\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[reserve_amount]" name="reserve_amount" dataType="str" length="255" codePage="1252" />
+                  </externalMetadataColumns>
+                </output>
+                <output refId="Package\DFT Load Claims\Flat File Source.Outputs[Flat File Source Error Output]" name="Flat File Source Error Output" isErrorOut="true">
+                  <outputColumns>
+                    <outputColumn refId="Package\DFT Load Claims\Flat File Source.Outputs[Flat File Source Error Output].Columns[Flat File Source Error Output Column]" name="Flat File Source Error Output Column" dataType="text" codePage="1252" />
+                    <outputColumn refId="Package\DFT Load Claims\Flat File Source.Outputs[Flat File Source Error Output].Columns[ErrorCode]" name="ErrorCode" dataType="i4" specialFlags="1" />
+                    <outputColumn refId="Package\DFT Load Claims\Flat File Source.Outputs[Flat File Source Error Output].Columns[ErrorColumn]" name="ErrorColumn" dataType="i4" specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component refId="Package\DFT Load Claims\OLE DB Destination" componentClassID="Microsoft.OLEDBDestination" name="OLE DB Destination" usesDispositions="true" version="4">
+              <properties>
+                <property dataType="System.Int32" name="CommandTimeout">0</property>
+                <property dataType="System.String" name="OpenRowset">[bronze].[claims_system_claims]</property>
+                <property dataType="System.String" name="OpenRowsetVariable"></property>
+                <property dataType="System.String" name="SqlCommand"></property>
+                <property dataType="System.Int32" name="DefaultCodePage">1252</property>
+                <property dataType="System.Boolean" name="AlwaysUseDefaultCodePage">false</property>
+                <property dataType="System.Int32" name="AccessMode">3</property>
+                <property dataType="System.Boolean" name="FastLoadKeepIdentity">false</property>
+                <property dataType="System.Boolean" name="FastLoadKeepNulls">false</property>
+                <property dataType="System.String" name="FastLoadOptions">TABLOCK,CHECK_CONSTRAINTS</property>
+                <property dataType="System.Int32" name="FastLoadMaxInsertCommitSize">2147483647</property>
+              </properties>
+              <connections>
+                <connection refId="Package\DFT Load Claims\OLE DB Destination.Connections[OleDbConnection]" name="OleDbConnection" connectionManagerID="Package.ConnectionManagers[WarehouseDB]" connectionManagerRefId="Package.ConnectionManagers[WarehouseDB]" />
+              </connections>
+              <inputs>
+                <input refId="Package\DFT Load Claims\OLE DB Destination.Inputs[OLE DB Destination Input]" name="OLE DB Destination Input" hasSideEffects="true">
+                  <inputColumns>
+                  <inputColumn refId="Package\DFT Load Claims\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[claim_number]" cachedName="claim_number" cachedDataType="str" cachedLength="255" cachedCodepage="1252" lineageId="Package\DFT Load Claims\Flat File Source.Outputs[Flat File Source Output].Columns[claim_number]" externalMetadataColumnId="Package\DFT Load Claims\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[claim_number]" />
+                  <inputColumn refId="Package\DFT Load Claims\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[policy_number]" cachedName="policy_number" cachedDataType="str" cachedLength="255" cachedCodepage="1252" lineageId="Package\DFT Load Claims\Flat File Source.Outputs[Flat File Source Output].Columns[policy_number]" externalMetadataColumnId="Package\DFT Load Claims\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[policy_number]" />
+                  <inputColumn refId="Package\DFT Load Claims\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[claim_type]" cachedName="claim_type" cachedDataType="str" cachedLength="255" cachedCodepage="1252" lineageId="Package\DFT Load Claims\Flat File Source.Outputs[Flat File Source Output].Columns[claim_type]" externalMetadataColumnId="Package\DFT Load Claims\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[claim_type]" />
+                  <inputColumn refId="Package\DFT Load Claims\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[claim_status]" cachedName="claim_status" cachedDataType="str" cachedLength="255" cachedCodepage="1252" lineageId="Package\DFT Load Claims\Flat File Source.Outputs[Flat File Source Output].Columns[claim_status]" externalMetadataColumnId="Package\DFT Load Claims\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[claim_status]" />
+                  <inputColumn refId="Package\DFT Load Claims\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[loss_date]" cachedName="loss_date" cachedDataType="str" cachedLength="255" cachedCodepage="1252" lineageId="Package\DFT Load Claims\Flat File Source.Outputs[Flat File Source Output].Columns[loss_date]" externalMetadataColumnId="Package\DFT Load Claims\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[loss_date]" />
+                  <inputColumn refId="Package\DFT Load Claims\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[reported_date]" cachedName="reported_date" cachedDataType="str" cachedLength="255" cachedCodepage="1252" lineageId="Package\DFT Load Claims\Flat File Source.Outputs[Flat File Source Output].Columns[reported_date]" externalMetadataColumnId="Package\DFT Load Claims\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[reported_date]" />
+                  <inputColumn refId="Package\DFT Load Claims\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[paid_amount]" cachedName="paid_amount" cachedDataType="str" cachedLength="255" cachedCodepage="1252" lineageId="Package\DFT Load Claims\Flat File Source.Outputs[Flat File Source Output].Columns[paid_amount]" externalMetadataColumnId="Package\DFT Load Claims\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[paid_amount]" />
+                  <inputColumn refId="Package\DFT Load Claims\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[reserve_amount]" cachedName="reserve_amount" cachedDataType="str" cachedLength="255" cachedCodepage="1252" lineageId="Package\DFT Load Claims\Flat File Source.Outputs[Flat File Source Output].Columns[reserve_amount]" externalMetadataColumnId="Package\DFT Load Claims\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[reserve_amount]" />
+                  </inputColumns>
+                  <externalMetadataColumns isUsed="True">
+                  <externalMetadataColumn refId="Package\DFT Load Claims\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[claim_number]" name="claim_number" dataType="str" length="255" codePage="1252" />
+                  <externalMetadataColumn refId="Package\DFT Load Claims\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[policy_number]" name="policy_number" dataType="str" length="255" codePage="1252" />
+                  <externalMetadataColumn refId="Package\DFT Load Claims\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[claim_type]" name="claim_type" dataType="str" length="255" codePage="1252" />
+                  <externalMetadataColumn refId="Package\DFT Load Claims\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[claim_status]" name="claim_status" dataType="str" length="255" codePage="1252" />
+                  <externalMetadataColumn refId="Package\DFT Load Claims\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[loss_date]" name="loss_date" dataType="str" length="255" codePage="1252" />
+                  <externalMetadataColumn refId="Package\DFT Load Claims\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[reported_date]" name="reported_date" dataType="str" length="255" codePage="1252" />
+                  <externalMetadataColumn refId="Package\DFT Load Claims\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[paid_amount]" name="paid_amount" dataType="str" length="255" codePage="1252" />
+                  <externalMetadataColumn refId="Package\DFT Load Claims\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[reserve_amount]" name="reserve_amount" dataType="str" length="255" codePage="1252" />
+                  </externalMetadataColumns>
+                </input>
+              </inputs>
+              <outputs>
+                <output refId="Package\DFT Load Claims\OLE DB Destination.Outputs[OLE DB Destination Error Output]" name="OLE DB Destination Error Output" isErrorOut="true" exclusionGroup="1">
+                  <outputColumns>
+                    <outputColumn refId="Package\DFT Load Claims\OLE DB Destination.Outputs[OLE DB Destination Error Output].Columns[ErrorCode]" name="ErrorCode" dataType="i4" specialFlags="1" />
+                    <outputColumn refId="Package\DFT Load Claims\OLE DB Destination.Outputs[OLE DB Destination Error Output].Columns[ErrorColumn]" name="ErrorColumn" dataType="i4" specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+          </components>
+          <paths>
+            <path refId="Package\DFT Load Claims.Paths[Flat File Source Output]" name="Flat File Source Output" startId="Package\DFT Load Claims\Flat File Source.Outputs[Flat File Source Output]" endId="Package\DFT Load Claims\OLE DB Destination.Inputs[OLE DB Destination Input]" />
+          </paths>
+        </pipeline>
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable DTS:refId="Package\DFT Load Payments" DTS:CreationName="Microsoft.Pipeline" DTS:ExecutableType="Microsoft.Pipeline" DTS:ObjectName="DFT Load Payments" DTS:DTSID="{A7FB6E25-3EEF-49FE-B436-D6BC278E0D8C}">
+      <DTS:ObjectData>
+        <pipeline version="1">
+          <components>
+            <component refId="Package\DFT Load Payments\Flat File Source" componentClassID="Microsoft.FlatFileSource" name="Flat File Source" usesDispositions="true" version="1">
+              <properties>
+                <property dataType="System.Boolean" name="RetainNulls">false</property>
+              </properties>
+              <connections>
+                <connection refId="Package\DFT Load Payments\Flat File Source.Connections[FlatFileConnection]" name="FlatFileConnection" connectionManagerID="Package.ConnectionManagers[FF_Payments]" connectionManagerRefId="Package.ConnectionManagers[FF_Payments]" />
+              </connections>
+              <outputs>
+                <output refId="Package\DFT Load Payments\Flat File Source.Outputs[Flat File Source Output]" name="Flat File Source Output">
+                  <outputColumns>
+                  <outputColumn refId="Package\DFT Load Payments\Flat File Source.Outputs[Flat File Source Output].Columns[payment_id]" name="payment_id" dataType="str" length="255" codePage="1252" />
+                  <outputColumn refId="Package\DFT Load Payments\Flat File Source.Outputs[Flat File Source Output].Columns[policy_number]" name="policy_number" dataType="str" length="255" codePage="1252" />
+                  <outputColumn refId="Package\DFT Load Payments\Flat File Source.Outputs[Flat File Source Output].Columns[payment_date]" name="payment_date" dataType="str" length="255" codePage="1252" />
+                  <outputColumn refId="Package\DFT Load Payments\Flat File Source.Outputs[Flat File Source Output].Columns[amount]" name="amount" dataType="str" length="255" codePage="1252" />
+                  <outputColumn refId="Package\DFT Load Payments\Flat File Source.Outputs[Flat File Source Output].Columns[payment_method]" name="payment_method" dataType="str" length="255" codePage="1252" />
+                  <outputColumn refId="Package\DFT Load Payments\Flat File Source.Outputs[Flat File Source Output].Columns[payment_status]" name="payment_status" dataType="str" length="255" codePage="1252" />
+                  </outputColumns>
+                  <externalMetadataColumns isUsed="True">
+                  <externalMetadataColumn refId="Package\DFT Load Payments\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[payment_id]" name="payment_id" dataType="str" length="255" codePage="1252" />
+                  <externalMetadataColumn refId="Package\DFT Load Payments\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[policy_number]" name="policy_number" dataType="str" length="255" codePage="1252" />
+                  <externalMetadataColumn refId="Package\DFT Load Payments\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[payment_date]" name="payment_date" dataType="str" length="255" codePage="1252" />
+                  <externalMetadataColumn refId="Package\DFT Load Payments\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[amount]" name="amount" dataType="str" length="255" codePage="1252" />
+                  <externalMetadataColumn refId="Package\DFT Load Payments\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[payment_method]" name="payment_method" dataType="str" length="255" codePage="1252" />
+                  <externalMetadataColumn refId="Package\DFT Load Payments\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[payment_status]" name="payment_status" dataType="str" length="255" codePage="1252" />
+                  </externalMetadataColumns>
+                </output>
+                <output refId="Package\DFT Load Payments\Flat File Source.Outputs[Flat File Source Error Output]" name="Flat File Source Error Output" isErrorOut="true">
+                  <outputColumns>
+                    <outputColumn refId="Package\DFT Load Payments\Flat File Source.Outputs[Flat File Source Error Output].Columns[Flat File Source Error Output Column]" name="Flat File Source Error Output Column" dataType="text" codePage="1252" />
+                    <outputColumn refId="Package\DFT Load Payments\Flat File Source.Outputs[Flat File Source Error Output].Columns[ErrorCode]" name="ErrorCode" dataType="i4" specialFlags="1" />
+                    <outputColumn refId="Package\DFT Load Payments\Flat File Source.Outputs[Flat File Source Error Output].Columns[ErrorColumn]" name="ErrorColumn" dataType="i4" specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component refId="Package\DFT Load Payments\OLE DB Destination" componentClassID="Microsoft.OLEDBDestination" name="OLE DB Destination" usesDispositions="true" version="4">
+              <properties>
+                <property dataType="System.Int32" name="CommandTimeout">0</property>
+                <property dataType="System.String" name="OpenRowset">[bronze].[billing_payments]</property>
+                <property dataType="System.String" name="OpenRowsetVariable"></property>
+                <property dataType="System.String" name="SqlCommand"></property>
+                <property dataType="System.Int32" name="DefaultCodePage">1252</property>
+                <property dataType="System.Boolean" name="AlwaysUseDefaultCodePage">false</property>
+                <property dataType="System.Int32" name="AccessMode">3</property>
+                <property dataType="System.Boolean" name="FastLoadKeepIdentity">false</property>
+                <property dataType="System.Boolean" name="FastLoadKeepNulls">false</property>
+                <property dataType="System.String" name="FastLoadOptions">TABLOCK,CHECK_CONSTRAINTS</property>
+                <property dataType="System.Int32" name="FastLoadMaxInsertCommitSize">2147483647</property>
+              </properties>
+              <connections>
+                <connection refId="Package\DFT Load Payments\OLE DB Destination.Connections[OleDbConnection]" name="OleDbConnection" connectionManagerID="Package.ConnectionManagers[WarehouseDB]" connectionManagerRefId="Package.ConnectionManagers[WarehouseDB]" />
+              </connections>
+              <inputs>
+                <input refId="Package\DFT Load Payments\OLE DB Destination.Inputs[OLE DB Destination Input]" name="OLE DB Destination Input" hasSideEffects="true">
+                  <inputColumns>
+                  <inputColumn refId="Package\DFT Load Payments\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[payment_id]" cachedName="payment_id" cachedDataType="str" cachedLength="255" cachedCodepage="1252" lineageId="Package\DFT Load Payments\Flat File Source.Outputs[Flat File Source Output].Columns[payment_id]" externalMetadataColumnId="Package\DFT Load Payments\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[payment_id]" />
+                  <inputColumn refId="Package\DFT Load Payments\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[policy_number]" cachedName="policy_number" cachedDataType="str" cachedLength="255" cachedCodepage="1252" lineageId="Package\DFT Load Payments\Flat File Source.Outputs[Flat File Source Output].Columns[policy_number]" externalMetadataColumnId="Package\DFT Load Payments\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[policy_number]" />
+                  <inputColumn refId="Package\DFT Load Payments\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[payment_date]" cachedName="payment_date" cachedDataType="str" cachedLength="255" cachedCodepage="1252" lineageId="Package\DFT Load Payments\Flat File Source.Outputs[Flat File Source Output].Columns[payment_date]" externalMetadataColumnId="Package\DFT Load Payments\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[payment_date]" />
+                  <inputColumn refId="Package\DFT Load Payments\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[amount]" cachedName="amount" cachedDataType="str" cachedLength="255" cachedCodepage="1252" lineageId="Package\DFT Load Payments\Flat File Source.Outputs[Flat File Source Output].Columns[amount]" externalMetadataColumnId="Package\DFT Load Payments\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[amount]" />
+                  <inputColumn refId="Package\DFT Load Payments\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[payment_method]" cachedName="payment_method" cachedDataType="str" cachedLength="255" cachedCodepage="1252" lineageId="Package\DFT Load Payments\Flat File Source.Outputs[Flat File Source Output].Columns[payment_method]" externalMetadataColumnId="Package\DFT Load Payments\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[payment_method]" />
+                  <inputColumn refId="Package\DFT Load Payments\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[payment_status]" cachedName="payment_status" cachedDataType="str" cachedLength="255" cachedCodepage="1252" lineageId="Package\DFT Load Payments\Flat File Source.Outputs[Flat File Source Output].Columns[payment_status]" externalMetadataColumnId="Package\DFT Load Payments\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[payment_status]" />
+                  </inputColumns>
+                  <externalMetadataColumns isUsed="True">
+                  <externalMetadataColumn refId="Package\DFT Load Payments\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[payment_id]" name="payment_id" dataType="str" length="255" codePage="1252" />
+                  <externalMetadataColumn refId="Package\DFT Load Payments\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[policy_number]" name="policy_number" dataType="str" length="255" codePage="1252" />
+                  <externalMetadataColumn refId="Package\DFT Load Payments\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[payment_date]" name="payment_date" dataType="str" length="255" codePage="1252" />
+                  <externalMetadataColumn refId="Package\DFT Load Payments\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[amount]" name="amount" dataType="str" length="255" codePage="1252" />
+                  <externalMetadataColumn refId="Package\DFT Load Payments\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[payment_method]" name="payment_method" dataType="str" length="255" codePage="1252" />
+                  <externalMetadataColumn refId="Package\DFT Load Payments\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[payment_status]" name="payment_status" dataType="str" length="255" codePage="1252" />
+                  </externalMetadataColumns>
+                </input>
+              </inputs>
+              <outputs>
+                <output refId="Package\DFT Load Payments\OLE DB Destination.Outputs[OLE DB Destination Error Output]" name="OLE DB Destination Error Output" isErrorOut="true" exclusionGroup="1">
+                  <outputColumns>
+                    <outputColumn refId="Package\DFT Load Payments\OLE DB Destination.Outputs[OLE DB Destination Error Output].Columns[ErrorCode]" name="ErrorCode" dataType="i4" specialFlags="1" />
+                    <outputColumn refId="Package\DFT Load Payments\OLE DB Destination.Outputs[OLE DB Destination Error Output].Columns[ErrorColumn]" name="ErrorColumn" dataType="i4" specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+          </components>
+          <paths>
+            <path refId="Package\DFT Load Payments.Paths[Flat File Source Output]" name="Flat File Source Output" startId="Package\DFT Load Payments\Flat File Source.Outputs[Flat File Source Output]" endId="Package\DFT Load Payments\OLE DB Destination.Inputs[OLE DB Destination Input]" />
+          </paths>
+        </pipeline>
+      </DTS:ObjectData>
+    </DTS:Executable>
+  </DTS:Executables>
+  <DTS:PrecedenceConstraints>
+    <DTS:PrecedenceConstraint DTS:refId="Package.PrecedenceConstraints[SQL Truncate Bronze Tables to DFT Load CrmCustomers]" DTS:CreationName="" DTS:ObjectName="SQL Truncate Bronze Tables to DFT Load CrmCustomers" DTS:DTSID="{9859654C-664B-405C-95A2-62ED16966480}" DTS:From="Package\SQL Truncate Bronze Tables" DTS:To="Package\DFT Load CrmCustomers" DTS:LogicalAnd="True" DTS:EvalOp="1" DTS:Value="0" />
+    <DTS:PrecedenceConstraint DTS:refId="Package.PrecedenceConstraints[SQL Truncate Bronze Tables to DFT Load Policies]" DTS:CreationName="" DTS:ObjectName="SQL Truncate Bronze Tables to DFT Load Policies" DTS:DTSID="{433EBB68-F240-4405-8B9C-DC2DD33AE813}" DTS:From="Package\SQL Truncate Bronze Tables" DTS:To="Package\DFT Load Policies" DTS:LogicalAnd="True" DTS:EvalOp="1" DTS:Value="0" />
+    <DTS:PrecedenceConstraint DTS:refId="Package.PrecedenceConstraints[SQL Truncate Bronze Tables to DFT Load Claims]" DTS:CreationName="" DTS:ObjectName="SQL Truncate Bronze Tables to DFT Load Claims" DTS:DTSID="{B53D73E0-8284-4675-BA9B-3CE95D3440BC}" DTS:From="Package\SQL Truncate Bronze Tables" DTS:To="Package\DFT Load Claims" DTS:LogicalAnd="True" DTS:EvalOp="1" DTS:Value="0" />
+    <DTS:PrecedenceConstraint DTS:refId="Package.PrecedenceConstraints[SQL Truncate Bronze Tables to DFT Load Payments]" DTS:CreationName="" DTS:ObjectName="SQL Truncate Bronze Tables to DFT Load Payments" DTS:DTSID="{6C4866CE-8B22-43DB-B2C3-CC9E030F4346}" DTS:From="Package\SQL Truncate Bronze Tables" DTS:To="Package\DFT Load Payments" DTS:LogicalAnd="True" DTS:EvalOp="1" DTS:Value="0" />
+  </DTS:PrecedenceConstraints>
+</DTS:Executable>
